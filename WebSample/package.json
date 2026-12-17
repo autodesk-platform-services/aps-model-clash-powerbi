@@ -42,5 +42,10 @@
     "nodemon": "nodemon start.js --ignore www/"
   },
   "author": "Xiaodong Liang",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "request": {
+      "form-data": "^2.5.4"
+    }
+  }
 }
