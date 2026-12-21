@@ -19,7 +19,7 @@
 
 const fs = require("fs");
 const fetch = require('node-fetch');
-const rimraf = require('rimraf');
+const { rimraf } = require('rimraf');
 const readline = require('readline');
 const crypto = require('crypto');
 const pako = require('pako')
@@ -40,13 +40,13 @@ module.exports = {
     compressStream 
 }
 
-async function clearFolder(folder){
-    return new Promise((resolve, reject) => {
-        rimraf(folder+ '/*', function () { 
-            console.log('clear output foler done'); 
-            resolve();
-        }); 
-    }); 
+async function clearFolder(folder) {
+    try {
+        await rimraf(folder + '/*', { glob: { windowsPathsNoEscape: true } });
+    } catch (err) {
+        // ignore errors, as before
+    }
+    console.log('clear output foler done');
 }   
 
 async function saveJsonObj(path,filename,obj){
