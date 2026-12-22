@@ -22,7 +22,6 @@
 // web framework
 var express = require('express');
 var router = express.Router();
-var request = require('request');
 
 // APS oAuth package
 var APSSDK = require('forge-apis');

@@ -17,7 +17,6 @@
 /////////////////////////////////////////////////////////////////////
 
 'use strict';
-var request = require('request');
 const fetch = require('node-fetch');
 var fs = require("fs");
 
